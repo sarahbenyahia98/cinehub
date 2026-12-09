@@ -1,29 +1,52 @@
 import { createMovie } from '@/app/actions/movie'
 import SubmitButton from '@/components/SubmitButton'
+import PosterInput from '@/components/PosterInput'
 import { getCurrentUser } from '@/lib/currentUser'
 
 export default async function NewMoviePage() {
-    const user = await getCurrentUser()
+  const user = await getCurrentUser()
 
   if (!user) {
-    return <p>Vous devez être connecté pour ajouter un film.</p>
+    return <p className="card muted">Vous devez être connecté pour ajouter un film.</p>
   }
-  const inputClass = 'w-full rounded-xl border p-3'
 
   return (
-    <div className="mx-auto max-w-md">
-      <h1 className="mb-4 text-2xl font-bold">Ajouter un film</h1>
+    <div className="mx-auto max-w-xl">
+      <h1 className="page-title">Ajouter un film</h1>
 
-      <form action={createMovie} className="flex flex-col gap-3">
-        <input name="title" placeholder="Titre" required className={inputClass} />
-        
-        <textarea name="description" placeholder="Description" required className={inputClass} />
-        <input name="genre" placeholder="Genre" required className={inputClass} />
-        <input name="releaseYear" type="number" placeholder="Année de sortie" required className={inputClass} />
-        <input name="director" placeholder="Réalisateur" required className={inputClass} />
-        <input name="duration" type="number" placeholder="Durée (minutes)" required className={inputClass} />
+      <form action={createMovie} className="card flex flex-col gap-4">
+        <div>
+          <label className="label" htmlFor="title">Titre</label>
+          <input id="title" name="title" required className="input" />
+        </div>
 
-        <SubmitButton label="Ajouter" />
+        <PosterInput />
+
+        <div>
+          <label className="label" htmlFor="description">Description</label>
+          <textarea id="description" name="description" required rows={4} className="input" />
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="label" htmlFor="genre">Genre</label>
+            <input id="genre" name="genre" required className="input" />
+          </div>
+          <div>
+            <label className="label" htmlFor="director">Réalisateur</label>
+            <input id="director" name="director" required className="input" />
+          </div>
+          <div>
+            <label className="label" htmlFor="releaseYear">Année de sortie</label>
+            <input id="releaseYear" name="releaseYear" type="number" min={1888} max={2100} required className="input" />
+          </div>
+          <div>
+            <label className="label" htmlFor="duration">Durée (minutes)</label>
+            <input id="duration" name="duration" type="number" min={1} required className="input" />
+          </div>
+        </div>
+
+        <SubmitButton label="Ajouter le film" />
       </form>
     </div>
   )

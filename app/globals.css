@@ -1,1 +1,76 @@
 @import 'tailwindcss';
+
+/* Couleurs et polices de CineHub (Chapitre 3 : design tokens avec @theme) — thème « nuit de cinéma » */
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+
+  --color-brand: #b8264f;       /* rouge cinéma (boutons) */
+  --color-brand-dark: #9c1f42;
+  --color-brand-soft: #3a2342;
+  --color-gold: #e3aa3c;        /* or (années, onglet actif, détails) */
+
+  --color-canvas: #1c1832;      /* fond des pages */
+  --color-surface: #252041;     /* cartes, champs */
+  --color-surface-2: #2d2750;
+
+  /* Échelle de gris inversée pour le thème sombre : 900 = texte le plus clair */
+  --color-slate-50: #2a2448;
+  --color-slate-100: #302a52;
+  --color-slate-200: #3a3460;
+  --color-slate-300: #4a4472;
+  --color-slate-400: #827c9f;
+  --color-slate-500: #a29db9;
+  --color-slate-600: #b9b4cc;
+  --color-slate-700: #d2cee0;
+  --color-slate-800: #e6e3ef;
+  --color-slate-900: #f5f3fa;
+
+  /* Couleurs d'alerte adaptées au fond sombre */
+  --color-red-50: #3a1d2e;
+  --color-red-100: #4a2238;
+  --color-red-200: #6a2b47;
+  --color-red-600: #ff8fa6;
+  --color-red-700: #ff9fb3;
+  --color-red-800: #ffc4d1;
+  --color-amber-50: #3a301c;
+  --color-amber-700: #e3aa3c;
+  --color-amber-800: #f0c46a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Classes réutilisables (une seule définition pour tout le site) */
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .page-title {
+    @apply font-display mb-6 text-4xl text-slate-900;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-surface p-5;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-surface px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-gold focus:ring-2 focus:ring-gold/25 focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-600;
+  }
+  .btn-primary {
+    @apply rounded-xl bg-brand px-5 py-3 font-bold text-white transition hover:bg-brand-dark focus-visible:ring-2 focus-visible:ring-gold/50 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply rounded-xl border border-slate-300 bg-surface px-5 py-3 font-semibold text-slate-800 transition hover:bg-slate-50;
+  }
+  .muted {
+    @apply text-slate-500;
+  }
+  .chip {
+    @apply rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700;
+  }
+}

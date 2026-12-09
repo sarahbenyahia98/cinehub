@@ -22,26 +22,28 @@ export default function LoginPage() {
     }
   }
 
-  const inputClass = 'w-full rounded-xl border p-3'
-
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="mb-4 text-2xl font-bold">Connexion</h1>
+      <h1 className="page-title text-center">Connexion</h1>
 
-      <form action={handleSubmit} className="flex flex-col gap-3">
-        <input name="email" type="email" placeholder="E-mail" required className={inputClass} />
-        <input name="password" type="password" placeholder="Mot de passe" required className={inputClass} />
+      <form action={handleSubmit} className="card flex flex-col gap-4">
+        <div>
+          <label className="label" htmlFor="email">E-mail</label>
+          <input id="email" name="email" type="email" required className="input" />
+        </div>
+        <div>
+          <label className="label" htmlFor="password">Mot de passe</label>
+          <input id="password" name="password" type="password" required className="input" />
+        </div>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
-        <button className="rounded-xl bg-red-600 p-3 font-bold text-white hover:bg-red-700">
-          Se connecter
-        </button>
+        <button className="btn-primary">Se connecter</button>
       </form>
 
-      <p className="mt-4 text-sm">
+      <p className="mt-4 text-center text-sm text-slate-600">
         Pas encore de compte ?{' '}
-        <button onClick={() => router.push('/register')} className="text-red-600 hover:underline">
+        <button onClick={() => router.push('/register')} className="font-semibold text-gold hover:underline">
           S'inscrire
         </button>
       </p>

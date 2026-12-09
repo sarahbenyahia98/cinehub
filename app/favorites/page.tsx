@@ -7,7 +7,7 @@ export default async function FavoritesPage() {
   const user = await getCurrentUser()
 
   if (!user) {
-    return <p>Vous devez être connecté pour voir vos favoris.</p>
+    return <p className="card muted">Vous devez être connecté pour voir vos favoris.</p>
   }
 
   await connectDB()
@@ -27,12 +27,12 @@ export default async function FavoritesPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Mes favoris</h1>
+      <h1 className="page-title">Mes favoris</h1>
 
       {movies.length === 0 ? (
-        <p className="text-gray-500">Vous n'avez pas encore de films favoris.</p>
+        <p className="card muted text-center">Vous n'avez pas encore de films favoris.</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {movies.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}

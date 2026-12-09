@@ -14,12 +14,7 @@ export default function ProfileForm({ name }: { name: string }) {
 
   return (
     <form action={handleSubmit} className="flex flex-col gap-3">
-      <input
-        name="name"
-        defaultValue={name}
-        required
-        className="w-full rounded-xl border p-3"
-      />
+      <input name="name" defaultValue={name} required className="input" />
       <SubmitButton label="Enregistrer" />
     </form>
   )
